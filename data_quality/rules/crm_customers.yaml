@@ -1,0 +1,60 @@
+# data_quality/rules/crm_customers.yaml
+# Data quality rules for the CRM customers entity
+# Applied at: silver layer (post-cleanse, pre-dimension load)
+
+dataset: crm_customers
+layer: silver
+
+rules:
+  - type: row_count
+    min: 1
+    max: null   # no upper bound
+
+  - type: not_null
+    column: customer_nk
+
+  - type: not_null
+    column: email
+
+  - type: not_null
+    column: first_name
+
+  - type: not_null
+    column: last_name
+
+  - type: unique
+    column: customer_nk
+
+  - type: regex
+    column: email
+    pattern: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+
+  - type: allowed_values
+    column: customer_segment
+    values:
+      - PLATINUM
+      - GOLD
+      - SILVER
+      - BRONZE
+
+  - type: allowed_values
+    column: source_system
+    values:
+      - CRM
+      - ERP
+
+  - type: allowed_values
+    column: country_code
+    values:
+      - US
+      - GB
+      - DE
+      - FR
+      - UA
+      - PL
+      - NL
+      - SE
+      - CA
+      - AU
+      - JP
+      - SG
